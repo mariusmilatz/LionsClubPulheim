@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Adventskalender 2026 – Lions Club Pulheim</title>
+<meta name="description" content="Prüfen Sie Ihre Kalendernummer: alle Gewinnnummern des Lions-Adventskalenders 2026.">
+<link rel="preload" href="fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<p class="draft-note">Entwurf zur Abstimmung mit dem Vorstand – nicht die offizielle Website des Lions Club Pulheim.</p>
+
+<a class="skip" href="#pruefen">Zum Inhalt springen</a>
+
+<header class="hero hero-sub" id="top">
+  <div class="masthead wrap">
+    <a class="wordmark" href="index.html" aria-label="Lions Club Pulheim, Startseite">
+      <span class="wordmark-top">Lions Club</span>
+      <span class="wordmark-main">Pulheim</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
+    <nav id="nav" class="nav" aria-label="Hauptnavigation">
+      <a href="index.html#club">Der Club</a>
+      <a href="index.html#engagement">Engagement</a>
+      <a href="index.html#jahreslauf">Das Clubjahr</a>
+      <a class="nav-cta" href="index.html#gast">Zu Gast sein</a>
+    </nav>
+  </div>
+
+  <div class="wrap advent-head" id="pruefen">
+    <h1>Der Adventskalender<br><em>2026</em></h1>
+    <form class="check" id="check" novalidate>
+      <label for="nummer">Ihre Kalendernummer</label>
+      <p class="check-hint" id="nummer-hint">Die vierstellige Zahl oben links auf Ihrem Kalender.</p>
+      <div class="check-row">
+        <input id="nummer" name="nummer" inputmode="numeric" autocomplete="off" maxlength="4"
+               pattern="[0-9]{1,4}" placeholder="0000" aria-describedby="nummer-hint">
+        <button class="btn btn-gold" type="submit">Prüfen</button>
+      </div>
+    </form>
+    <div class="result" id="result" aria-live="polite"></div>
+  </div>
+</header>
+
+<main>
+
+<section class="section doors-section" aria-labelledby="tuer-h">
+  <div class="wrap">
+    <div class="split rev">
+      <div>
+        <h2 id="tuer-h">Hinter den Türen</h2>
+        <p class="prose intro" id="today-line">Jeden Tag öffnet sich eine Tür. Tippen Sie auf eine offene Tür, um die Gewinne des Tages zu sehen.</p>
+      </div>
+      <dl class="facts mains">
+        <div><dt>12. Dezember</dt><dd>iPad Air</dd><dd class="mains-by" id="count-12"></dd></div>
+        <div><dt>24. Dezember</dt><dd>Elektrofahrrad</dd><dd class="mains-by" id="count-24"></dd></div>
+      </dl>
+    </div>
+
+    <ol class="advent-doors" id="doors" aria-label="24 Türen in der Anordnung des gedruckten Kalenders"></ol>
+
+    <div class="day-panel" id="panel" aria-live="polite" hidden></div>
+  </div>
+</section>
+
+<section class="section sponsors" aria-labelledby="sp-h">
+  <div class="wrap split">
+    <div>
+      <h2 id="sp-h">Möglich durch 56 Sponsoren</h2>
+      <p class="prose">330 Preise im Gesamtwert von über 16.500 Euro, gestiftet von Unternehmen aus Pulheim und Umgebung. Mit jeder Tür werden es mehr Namen.</p>
+    </div>
+    <ul class="sponsor-list" id="sponsors"></ul>
+  </div>
+</section>
+
+<section class="section dark advent-why">
+  <div class="wrap split rev">
+    <h2>5 Euro.<br><em>Für Pulheim.</em></h2>
+    <div>
+      <p class="prose">Seit 2001 hat der Adventskalender rund 420.000 Euro für Bildung, Kultur und soziale Projekte in Pulheim eingebracht – darunter der „Lions Teller“, ein warmes Mittagessen für Kinder im Schulalltag. Der Reinerlös fließt vollständig in unsere Förderprojekte.</p>
+      <a class="btn btn-gold" href="mailto:contact@lions-club-pulheim.de?subject=Adventskalender%202026">Kalender bestellen</a>
+    </div>
+  </div>
+</section>
+
+<p class="wrap disclaimer">Alle Angaben ohne Gewähr. Ihre Nummer wird nur gespeichert, wenn Sie „Nummer merken“ wählen – ausschließlich auf diesem Gerät, für 24 Tage, und nie an uns übertragen.</p>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="wordmark"><span class="wordmark-top">Lions Club</span><span class="wordmark-main">Pulheim</span></p>
+      <p class="motto">We serve. Seit 1987.</p>
+    </div>
+    <nav aria-label="Fußnavigation">
+      <a href="index.html#club">Der Club</a>
+      <a href="index.html#engagement">Engagement</a>
+      <a href="index.html#jahreslauf">Das Clubjahr</a>
+      <a href="index.html#preis">Abt-Wolfhelm-Preis</a>
+    </nav>
+    <nav aria-label="Rechtliches">
+      <a href="index.html">Impressum</a>
+      <a href="index.html">Datenschutz</a>
+      <a href="index.html">Mitgliederbereich</a>
+      <a href="https://www.lions.de" rel="noopener">Lions Deutschland</a>
+    </nav>
+  </div>
+  <p class="wrap copyright">© 2026 Lions Club Pulheim · Entwurf</p>
+</footer>
+
+<script src="script.js"></script>
+<script src="gewinne.js"></script>
+<script src="advent.js"></script>
+</body>
+</html>

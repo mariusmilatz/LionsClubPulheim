@@ -7,6 +7,16 @@ ein Vorschlag zur Abstimmung mit dem Vorstand.
 - Statische Seite: `index.html`, `styles.css`, `script.js`, selbst gehostete Schriften in `fonts/`
 - Inhalte stammen von der bestehenden Website (Stand November 2026)
 
+## Adventskalender
+
+`adventskalender.html` prüft eine Kalendernummer gegen die veröffentlichten Gewinnnummern.
+Die Nummern stehen in `gewinne.js`: jeden Tag die neuen Zeilen anfügen, sonst bleibt die Seite
+beim letzten eingetragenen Tag stehen. Enthalten sind die echten Tage 1–4 (Stand 4.12.2026).
+Mit `?heute=10` lässt sich ein anderes Datum vorführen.
+
+Die Nummer wird nur gespeichert, wenn Besucher „Nummer merken“ wählen: 24 Tage im
+`localStorage` dieses Geräts, ohne Übertragung an einen Server.
+
 ## Lokal ansehen
 
 ```bash
