@@ -6,7 +6,6 @@
   const ORDER = [17, 20, 12, 7, 14, 9, 3, 18, 23, 4, 22, 10, 1, 16, 2, 21, 6, 11, 13, 5, 19, 8, 15, 24]; // printed calendar layout
   const KEY = 'lcp-advent-nummer';
   const KEEP_MS = 24 * 24 * 60 * 60 * 1000;
-  const MAINS = { 12: 'iPad Air · gestiftet von KNIGGE.Immobilien e.K.', 24: 'Elektrofahrrad · gestiftet von der Stadtwerke Pulheim GmbH' };
 
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -80,24 +79,34 @@
   const doors = $('doors');
   doors.innerHTML = ORDER.map((d) => {
     const open = d <= today;
-    const label = `Tür ${d}${d === 12 || d === 24 ? ', Hauptpreis' : ''}${open ? '' : ', noch geschlossen'}`;
+    const n = byDay(d).length;
+    const label = `Tür ${d}${open ? '' : ', noch geschlossen'}`;
+    const inside = n ? `<span class="inside-num">${n}</span><span class="inside-word">${n === 1 ? 'Preis' : 'Preise'}</span>`
+      : '<span class="inside-word">folgt</span>';
     return `<li><button type="button" class="door${open ? ' is-open' : ''}${d === 12 || d === 24 ? ' is-main' : ''}"
       data-day="${d}" aria-label="${label}" aria-expanded="false"${open ? '' : ' aria-disabled="true"'}>
-      <span class="door-num">${d}</span></button></li>`;
+      <span class="door-inside" aria-hidden="true">${open ? inside : ''}</span>
+      <span class="door-leaf" aria-hidden="true"><span class="door-num">${d}</span></span></button></li>`;
   }).join('');
 
   const panel = $('panel');
   const showDay = (d, btn) => {
     doors.querySelectorAll('.door').forEach((b) => b.setAttribute('aria-expanded', String(b === btn)));
     const rows = byDay(d);
-    const head = `<h3>Tür ${d} · ${d}. Dezember</h3>`;
-    const main = MAINS[d] ? `<p class="panel-main">Hauptpreis: ${esc(MAINS[d])}</p>` : '';
+    const head = `<h3>Hinter Tür ${d}</h3>`;
+    // group like the printed card: "10 × Gutschein 25 € – Sponsor"
+    const groups = new Map();
+    rows.forEach((r) => { const k = r[2] + '\u0000' + r[3]; groups.set(k, (groups.get(k) || 0) + 1); });
+    const prizes = rows.length ? `<ul class="prizes">${[...groups].map(([k, c]) => {
+      const [prize, by] = k.split('\u0000');
+      return `<li><span class="prize-count">${c} ×</span><span class="prize-name">${esc(prize)}</span><span class="prize-by">${esc(by)}</span></li>`;
+    }).join('')}</ul><h4 class="wins-h">Gewinnnummern</h4>` : '';
     const body = rows.length
-      ? `<table class="wins"><caption class="sr">Gewinnnummern für den ${d}. Dezember</caption>
+      ? prizes + `<table class="wins"><caption class="sr">Gewinnnummern für den ${d}. Dezember</caption>
           <thead><tr><th scope="col">Nummer</th><th scope="col">Preis</th><th scope="col">Sponsor</th></tr></thead>
           <tbody>${rows.map((r) => `<tr${r[1] === mine ? ' class="is-mine"' : ''}><td>${r[1]}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</tbody></table>`
       : `<p class="prose">Die Gewinnnummern dieses Tages sind hier noch nicht eingetragen.</p><p class="result-keep">${officialLink}</p>`;
-    panel.innerHTML = head + main + body;
+    panel.innerHTML = head + body;
     panel.hidden = false;
   };
 
@@ -110,6 +119,7 @@
       panel.innerHTML = `<p class="prose">Tür ${d} öffnet am ${d}. Dezember. Noch ${d - today} ${d - today === 1 ? 'Tag' : 'Tage'}.</p>`;
       return;
     }
+    btn.classList.add('is-opened'); // stays open, like a real calendar
     showDay(d, btn);
   });
 
@@ -120,11 +130,7 @@
   }
 
   // ---- countdowns and today line
-  [12, 24].forEach((d) => {
-    const left = d - today;
-    $(`count-${d}`).textContent = left > 1 ? `in ${left} Tagen` : left === 1 ? 'morgen' : left === 0 ? 'heute' : 'verlost';
-  });
-  if (today > 0 && today < 24) $('today-line').textContent = `Heute ist Tür ${today} offen. Tippen Sie auf eine offene Tür, um die Gewinne des Tages zu sehen.`;
+  if (today > 0 && today < 24) $('today-line').textContent = `Heute ist Tür ${today} dran. Tippen Sie auf eine hervorgehobene Tür, um sie zu öffnen.`;
 
   // ---- sponsors revealed so far
   const names = [...new Set(DATA.filter((r) => r[0] <= today).map((r) => r[3]))];

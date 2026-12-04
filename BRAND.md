@@ -31,4 +31,4 @@ The Romanesque portal: nested round arches after Abtei Brauweiler. Used once lar
 - Membership is suggested, not explained.
 - No Lions emblem until the club confirms usage under the Lions International brand rules.
 - No member names or portraits without written consent.
-- One motion moment: the portal draws itself on load.
+- Motion: the portal draws itself on load; Adventskalender doors swing open when tapped. Nothing else moves.
