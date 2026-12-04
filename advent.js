@@ -19,6 +19,9 @@
     : now.getFullYear() === YEAR && now.getMonth() === 11 ? now.getDate() : 0;
   const lastPublished = DATA.reduce((m, r) => Math.max(m, r[0]), 0);
   const byDay = (d) => DATA.filter((r) => r[0] === d);
+  const OFFICIAL = 'https://www.lions-club-pulheim.de/adventskalender_gewinne.php';
+  const stale = today > lastPublished; // dates have passed that this file has no numbers for yet
+  const officialLink = `<a class="linkish" href="${OFFICIAL}" rel="noopener">Neuere Tage auf der offiziellen Gewinnliste prüfen</a>`;
 
   // ---- storage (wrapped: private mode or blocked storage must not break the page)
   const load = () => {
@@ -48,7 +51,8 @@
     let html = wins.length
       ? `<div class="result-win"><p class="result-kicker">Ihre Nummer ${n} hat gewonnen</p>${wins.map((w) =>
           `<p class="result-prize">${esc(w[2])}</p><p class="result-by">Tür ${w[0]} · ${esc(w[3])}</p>`).join('')}</div>`
-      : `<p class="result-none"><strong>Nummer ${n}:</strong> ${until} nicht dabei.${lastPublished < 24 ? ` Morgen öffnet Tür ${Math.min(Math.max(today, lastPublished) + 1, 24)}.` : ''}</p>`;
+      : `<p class="result-none"><strong>Nummer ${n}:</strong> ${until} nicht dabei.${!stale && today < 24 ? ` Morgen öffnet Tür ${today + 1}.` : ''}</p>`
+        + (stale ? `<p class="result-keep">${officialLink}</p>` : '');
     html += remembered
       ? `<p class="result-keep">Auf diesem Gerät gemerkt. <button type="button" class="linkish" data-act="forget">Nummer vergessen</button></p>`
       : `<p class="result-keep"><button type="button" class="linkish" data-act="keep">Nummer 24 Tage auf diesem Gerät merken</button></p>`;
@@ -63,7 +67,6 @@
     $('nummer').value = n;
     mine = n;
     const stored = load();
-    if (stored && stored !== n) forget();
     renderResult(n, stored === n);
   });
 
@@ -93,7 +96,7 @@
       ? `<table class="wins"><caption class="sr">Gewinnnummern für den ${d}. Dezember</caption>
           <thead><tr><th scope="col">Nummer</th><th scope="col">Preis</th><th scope="col">Sponsor</th></tr></thead>
           <tbody>${rows.map((r) => `<tr${r[1] === mine ? ' class="is-mine"' : ''}><td>${r[1]}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</tbody></table>`
-      : '<p class="prose">Die Gewinnnummern dieses Tages werden in Kürze veröffentlicht.</p>';
+      : `<p class="prose">Die Gewinnnummern dieses Tages sind hier noch nicht eingetragen.</p><p class="result-keep">${officialLink}</p>`;
     panel.innerHTML = head + main + body;
     panel.hidden = false;
   };

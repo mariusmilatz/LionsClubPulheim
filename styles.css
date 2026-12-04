@@ -318,6 +318,7 @@ address { margin-top: 2rem; font-style: normal; color: var(--ink-soft); }
 .result-prize { margin-top: .5rem; font: 500 clamp(1.6rem, 4vw, 2.2rem)/1.15 var(--serif); }
 .result-by { margin-top: .25rem; font-size: var(--fs-small); color: var(--on-dark-soft); }
 .result-keep { margin-top: 1rem; font-size: var(--fs-small); color: var(--on-dark-soft); }
+.day-panel .linkish { color: var(--ink); }
 .linkish {
   background: none; border: 0; padding: .3rem 0; color: var(--on-dark); font: inherit; cursor: pointer;
   text-decoration: underline var(--gold) 1px; text-underline-offset: .3em;
